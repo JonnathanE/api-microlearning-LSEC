@@ -21,6 +21,8 @@ services:
       target: dev
     env_file: .env
     environment:
+      # NODE_ENV=test enables /api/testing and fakes Cloudinary, for the frontend e2e tests
+      NODE_ENV: ${NODE_ENV:-development}
       PORT: ${PORT:-3000}
       DATABASE: mongodb://mongo:27017/lsec
       DATABASE_TEST: mongodb://mongo:27017/lsec_test

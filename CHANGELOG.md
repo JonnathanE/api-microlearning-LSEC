@@ -1,5 +1,15 @@
 # Changelog
 
+## Sin publicar
+
+### Entorno de test (`NODE_ENV=test`)
+
+- `POST /api/testing/admin` crea un usuario con todos los roles, para que los tests e2e del frontend inicien sesión como administrador.
+- Las subidas no llegan a Cloudinary: devuelven una imagen de marcador (data URI), así que los tests e2e no necesitan credenciales ni red.
+- `docker compose` acepta `NODE_ENV` (`NODE_ENV=test PORT=5000 docker compose up -d`).
+
+No cambia el contrato en desarrollo ni en producción.
+
 ## 3.0.0 (2026-11-02)
 
 ### Cambios que afectan al frontend
