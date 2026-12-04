@@ -86,11 +86,20 @@ MongoDB must be running (`docker compose up -d mongo`). Cloudinary is mocked, so
 pnpm test
 ```
 
-To run the API for the frontend e2e tests, which use `/api/testing/reset`:
+To run the API for the frontend e2e tests:
 
 ```bash
 pnpm start:test
+# or with Docker, on the port the frontend expects
+NODE_ENV=test PORT=5000 docker compose up -d
 ```
+
+With `NODE_ENV=test` the API uses `DATABASE_TEST`, does not upload anything to Cloudinary (uploads return a placeholder image) and exposes two routes that the e2e tests use:
+
+| Route | Purpose |
+|---|---|
+| `POST /api/testing/reset` | Deletes users, modules, lessons, learning capsules, cards and progress |
+| `POST /api/testing/admin` | Creates a user with every role (`{ name, email, password }`, same rules as `signup`) and returns its session |
 
 ## Lint, Types and Build
 

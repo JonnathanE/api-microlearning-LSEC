@@ -73,7 +73,7 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 ## Known pitfalls
 
 - Tests within a file depend on their execution order; each file starts with an empty database. Admins are created with `createAdmin()` from `test/helpers.ts`, since the public signup only creates students.
-- The `/api/testing/reset` route only exists with `NODE_ENV=test`.
+- The `/api/testing/*` routes (`reset`, `admin`) only exist with `NODE_ENV=test`. In that environment `src/libs/cloudinary.ts` also fakes the uploads (placeholder data URI), so the frontend e2e tests need no credentials. Start it with `pnpm start:test` or `NODE_ENV=test PORT=5000 docker compose up -d`.
 - MongoDB refuses to start on Linux 6.19+ unless `GLIBC_TUNABLES=glibc.pthread.rseq=1` is set (SERVER-121912). It is set in `docker-compose.yml` and in the CI workflow; it can be removed once the image includes a fix.
 - `pnpm-workspace.yaml` must list every package with build scripts under `allowBuilds`, or pnpm 12 fails. `argon2` and `esbuild` ship prebuilt binaries, so their scripts stay disabled.
 - Databases created before phase 3 have users with the old password format, and they cannot sign in. Recreate them with `docker compose down -v`.
