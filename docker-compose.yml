@@ -20,6 +20,8 @@ services:
       context: .
       target: dev
     env_file: .env
+    # the dev script forces NODE_ENV=development, so the test mode needs its own script
+    command: sh -c 'if [ "$$NODE_ENV" = test ]; then exec pnpm start:test; else exec pnpm dev; fi'
     environment:
       # NODE_ENV=test enables /api/testing and fakes Cloudinary, for the frontend e2e tests
       NODE_ENV: ${NODE_ENV:-development}
