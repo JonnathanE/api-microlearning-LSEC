@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import env from '../config/env.js';
 import { ConflictError, ForbiddenError, UnauthorizedError } from '../errors/http-errors.js';
+import { ROLES } from '../models/Role.js';
 import User, { type UserDocument } from '../models/User.js';
 import type { SigninInput, SignupInput } from '../schemas/auth.schema.js';
 import * as roleService from './role.service.js';
@@ -34,6 +35,17 @@ const authenticate = async ({ email, password }: SigninInput) => {
 };
 
 export const signin = async (credentials: SigninInput) => session(await authenticate(credentials));
+
+/**
+ * Registers a user with every role. Only reachable through /api/testing, so the e2e tests can sign in as admin.
+ */
+export const createAdmin = async ({ name, email, password }: SignupInput) => {
+    if (await User.exists({ email })) throw new ConflictError('El correo electrónico ya existe');
+    await roleService.ensureRoles();
+    const roles = await roleService.findByNames(ROLES);
+    const user = await User.create({ name, email, password, roles });
+    return { ...session(user), role: ['admin'] };
+};
 
 export const signinAdmin = async (credentials: SigninInput) => {
     const user = await authenticate(credentials);

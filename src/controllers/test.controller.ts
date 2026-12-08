@@ -5,6 +5,8 @@ import Lesson from '../models/Lesson.js';
 import Microlearning from '../models/Microlearning.js';
 import Module from '../models/Module.js';
 import User from '../models/User.js';
+import type { SignupInput } from '../schemas/auth.schema.js';
+import * as authService from '../services/auth.service.js';
 
 export const reset = async (req: Request, res: Response) => {
     await Promise.all([
@@ -16,4 +18,8 @@ export const reset = async (req: Request, res: Response) => {
         Card.deleteMany({}),
     ]);
     res.status(204).end();
+};
+
+export const createAdmin = async (req: Request<object, unknown, SignupInput>, res: Response) => {
+    res.status(201).json(await authService.createAdmin(req.body));
 };
